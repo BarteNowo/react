@@ -22,10 +22,21 @@ function Produkt( {nazwa, cena, dostepny} ) {
 	)
 }
 
+function ListaProduktow( {produkty} ) {
+	return(
+		<ul>
+			{produkty.map((produkt) => (
+				<Produkt key={produkt.id} nazwa={produkt.nazwa} cena={produkt.cena} dostepny={produkt.dostepny} />
+			))}
+		</ul>
+	)
+}
+
 function App() {
 	return(
 		<div>
 			<Naglowek />
+			<ListaProduktow produkty={produkty}/>
 			<ul>
 				<Produkt nazwa="Test A" cena={5} dostepny={true}/>
 				<Produkt nazwa="Test B" cena={7} dostepny={false}/>
